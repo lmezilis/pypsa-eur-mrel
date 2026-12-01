@@ -21,7 +21,7 @@ remote:
 # docs in https://pypsa-eur.readthedocs.io/en/latest/configuration/#run_cf
 run:
   prefix: ""
-  name: ""
+  name: "test-default_config-myopic"
   scenarios:
     enable: false
     file: config/scenarios.yaml
@@ -33,58 +33,61 @@ run:
   default_target_rule: all
 
 # docs in https://pypsa-eur.readthedocs.io/en/latest/configuration/#foresight_cf
-foresight: overnight
+foresight: myopic
 
 # docs in https://pypsa-eur.readthedocs.io/en/latest/configuration/#planning_horizons_cf
 planning_horizons:
+- 2030
+- 2040
 - 2050
 
 # docs in https://pypsa-eur.readthedocs.io/en/latest/configuration/#countries_cf
 countries:
-- AL
-- AT
-- BA
+# - AL
+# - AT
+# - BA
 - BE
-- BG
-- CH
-- CZ
-- DE
-- DK
-- EE
-- ES
-- FI
-- FR
-- GB
-- GR
-- HR
-- HU
-- IE
-- IT
-- LT
+# - BG
+# - CH
+# - CZ
+# - DE
+# - DK
+# - EE
+# - ES
+# - FI
+# - FR
+# - GB
+# - GR
+# - HR
+# - HU
+# - IE
+# - IT
+# - LT
 - LU
-- LV
-- ME
-- MK
+# - LV
+# - ME
+# - MK
 - NL
-- 'NO'
-- PL
-- PT
-- RO
-- RS
-- SE
-- SI
-- SK
-- XK
+# - 'NO'
+# - PL
+# - PT
+# - RO
+# - RS
+# - SE
+# - SI
+# - SK
+# - XK
 
 # docs in https://pypsa-eur.readthedocs.io/en/latest/configuration/#snapshots_cf
 snapshots:
-  start: "2013-01-01"
-  end: "2014-01-01"
+  start: "2020-01-01"
+  end: "2020-01-31"
   inclusive: left
 
 # docs in https://pypsa-eur.readthedocs.io/en/latest/configuration/#enable_cf
 enable:
   drop_leap_day: true
+  # build_cutout: true
 
 # docs in https://pypsa-eur.readthedocs.io/en/latest/configuration/#co2_budget_cf
 co2_budget:
@@ -133,15 +136,23 @@ electricity:
     - "solar-hsat"
     - onwind
     - "offwind-ac"
-    - "offwind-dc"
+    # - "offwind-dc"
     - "offwind-float"
     - "wave-shallow"
     - "wave-nearshore"
     - "wave-farshore"
-    StorageUnit: []
-    Store: []
-    - battery
+    StorageUnit:
+    - battery 
     - H2
+    - li-ion
+    - vanadium
+    - lfp
+    - lair
+    - pair
+    - iron-air
+    Store: []
+    # - battery
+    # - H2
     Link: []
   powerplants_filter: "(DateOut > 2025 or DateOut != DateOut) and (DateIn < 2026 or DateIn != DateIn)"
   custom_powerplants: false
@@ -217,7 +228,7 @@ atlite:
 # docs in https://pypsa-eur.readthedocs.io/en/latest/configuration/#renewable_cf
 renewable:
   onwind:
-    cutout: default
+    cutout: era5_2020
     resource:
       method: wind
       turbine: Vestas_V112_3MW
@@ -261,7 +272,7 @@ renewable:
     excluder_resolution: 100
     clip_p_max_pu: 0.01
   "offwind-ac":
-    cutout: default
+    cutout: era5_2020
     resource:
       method: wind
       turbine: NREL_ReferenceTurbine_2020ATB_5.5MW
@@ -282,7 +293,7 @@ renewable:
     clip_p_max_pu: 0.01
     landfall_length: 20.0
   "offwind-dc":
-    cutout: default
+    cutout: era5_2020
     resource:
       method: wind
       turbine: NREL_ReferenceTurbine_2020ATB_5.5MW
@@ -303,7 +314,7 @@ renewable:
     clip_p_max_pu: 0.01
     landfall_length: 30.0
   "offwind-float":
-    cutout: default
+    cutout: era5_2020
     resource:
       method: wind
       turbine: NREL_ReferenceTurbine_5MW_offshore
@@ -324,7 +335,7 @@ renewable:
     clip_p_max_pu: 0.01
     landfall_length: 40.0
   "wave-shallow":
-    cutout: default
+    cutout: era5_2020
     resource:
       method: wave
       converter: Shallow_290kW
@@ -343,7 +354,7 @@ renewable:
     clip_p_max_pu: 0.01
     landfall_length: 40.0
   "wave-nearshore":
-    cutout: default
+    cutout: era5_2020
     resource:
       method: wave
       converter: Nearshore_400kW
@@ -362,7 +373,7 @@ renewable:
     clip_p_max_pu: 0.01
     landfall_length: 40.0
   "wave-farshore":
-    cutout: default
+    cutout: era5_2020
     resource:
       method: wave
       converter: Farshore_750kW
@@ -381,7 +392,7 @@ renewable:
     clip_p_max_pu: 0.01
     landfall_length: 40.0
   solar:
-    cutout: default
+    cutout: era5_2020
     resource:
       method: pv
       panel: CSi
@@ -421,7 +432,7 @@ renewable:
     excluder_resolution: 100
     clip_p_max_pu: 0.01
   "solar-hsat":
-    cutout: default
+    cutout: era5_2020
     resource:
       method: pv
       panel: CSi
@@ -461,7 +472,7 @@ renewable:
     excluder_resolution: 100
     clip_p_max_pu: 0.01
   hydro:
-    cutout: default
+    cutout: era5_2020
     carriers:
     - ror
     - PHS
@@ -507,7 +518,7 @@ lines:
   under_construction: keep
   dynamic_line_rating:
     activate: false
-    cutout: default
+    cutout: era5_2020
     correction_factor: 0.95
     max_voltage_difference: false
     max_line_rating: false
